@@ -1,0 +1,76 @@
+{
+  "objective": "目标：在当前工作目录中做一个最小可见成果。\n\n要求：\n1. 先查看当前目录内容。\n2. 新建 `hello.txt`，内容写成一句说明这是一份 mock harness 演示文件。\n3. 再读取 `hello.txt` 验证结果。\n4. 最后宣布任务完成。",
+  "step": 4,
+  "plan": [],
+  "todo": [
+    "Reach the objective with incremental, testable steps."
+  ],
+  "rolling_summary": "Need to inspect the workspace before creating files.\n\nThe workspace has been inspected. Next I should create the demo file.\n\nThe file was created; I should verify its contents.\n\nThe verification step completed successfully.",
+  "recent_events": [
+    {
+      "timestamp": "2026-04-24T21:08:54.7559161+08:00",
+      "step": 0,
+      "kind": "objective",
+      "content": "目标：在当前工作目录中做一个最小可见成果。\n\n要求：\n1. 先查看当前目录内容。\n2. 新建 `hello.txt`，内容写成一句说明这是一份 mock harness 演示文件。\n3. 再读取 `hello.txt` 验证结果。\n4. 最后宣布任务完成。"
+    },
+    {
+      "timestamp": "2026-04-24T21:08:54.7567076+08:00",
+      "step": 1,
+      "kind": "actor_decision",
+      "content": "{\"situation_assessment\":\"Need to inspect the workspace before creating files.\",\"updated_plan\":[\"List the workspace\",\"Create hello.txt\",\"Read hello.txt to verify\"],\"actions\":[{\"tool\":\"files.list\",\"args\":{\"path\":\".\",\"recursive\":false},\"reason\":\"Confirm the workspace contents.\"}],\"done\":false,\"final_answer\":\"\"}"
+    },
+    {
+      "timestamp": "2026-04-24T21:08:54.7578553+08:00",
+      "step": 1,
+      "kind": "tool_result",
+      "title": "Confirm the workspace contents.",
+      "content": "tool: files.list\nreason: Confirm the workspace contents.\nok: true\nexit_code: 0\nargs: {\n  \"path\": \".\",\n  \"recursive\": false\n}\nmetadata: {\n  \"max_entries\": 100,\n  \"path\": \"D:\\\\Projects\\\\xwlv\\\\codex\\\\go-longrun-harness\\\\examples\\\\workspace-mock\",\n  \"recursive\": false\n}\noutput:\nhello.txt",
+      "tool": "files.list",
+      "ok": true,
+      "artifact": "artifacts\\step-001-action-01-files_list.txt"
+    },
+    {
+      "timestamp": "2026-04-24T21:08:54.7588864+08:00",
+      "step": 2,
+      "kind": "actor_decision",
+      "content": "{\"situation_assessment\":\"The workspace has been inspected. Next I should create the demo file.\",\"updated_plan\":[\"Create hello.txt\",\"Read hello.txt to verify\"],\"actions\":[{\"tool\":\"files.write\",\"args\":{\"path\":\"hello.txt\",\"content\":\"This file was created by the Go long-run harness mock demo.\\n\"},\"reason\":\"Persist a visible output file.\"}],\"done\":false,\"final_answer\":\"\"}"
+    },
+    {
+      "timestamp": "2026-04-24T21:08:54.7599271+08:00",
+      "step": 2,
+      "kind": "tool_result",
+      "title": "Persist a visible output file.",
+      "content": "tool: files.write\nreason: Persist a visible output file.\nok: true\nexit_code: 0\nargs: {\n  \"content\": \"This file was created by the Go long-run harness mock demo.\\n\",\n  \"path\": \"hello.txt\"\n}\nmetadata: {\n  \"path\": \"D:\\\\Projects\\\\xwlv\\\\codex\\\\go-longrun-harness\\\\examples\\\\workspace-mock\\\\hello.txt\",\n  \"size\": 59\n}\noutput:\nwrote 59 bytes to D:\\Projects\\xwlv\\codex\\go-longrun-harness\\examples\\workspace-mock\\hello.txt",
+      "tool": "files.write",
+      "ok": true,
+      "artifact": "artifacts\\step-002-action-01-files_write.txt"
+    },
+    {
+      "timestamp": "2026-04-24T21:08:54.7604421+08:00",
+      "step": 3,
+      "kind": "actor_decision",
+      "content": "{\"situation_assessment\":\"The file was created; I should verify its contents.\",\"updated_plan\":[\"Read hello.txt to verify\"],\"actions\":[{\"tool\":\"files.read\",\"args\":{\"path\":\"hello.txt\"},\"reason\":\"Verify the file content was written correctly.\"}],\"done\":false,\"final_answer\":\"\"}"
+    },
+    {
+      "timestamp": "2026-04-24T21:08:54.7610285+08:00",
+      "step": 3,
+      "kind": "tool_result",
+      "title": "Verify the file content was written correctly.",
+      "content": "tool: files.read\nreason: Verify the file content was written correctly.\nok: true\nexit_code: 0\nargs: {\n  \"path\": \"hello.txt\"\n}\nmetadata: {\n  \"path\": \"D:\\\\Projects\\\\xwlv\\\\codex\\\\go-longrun-harness\\\\examples\\\\workspace-mock\\\\hello.txt\"\n}\noutput:\nThis file was created by the Go long-run harness mock demo.",
+      "tool": "files.read",
+      "ok": true,
+      "artifact": "artifacts\\step-003-action-01-files_read.txt"
+    },
+    {
+      "timestamp": "2026-04-24T21:08:54.7615467+08:00",
+      "step": 4,
+      "kind": "actor_decision",
+      "content": "{\"situation_assessment\":\"The verification step completed successfully.\",\"updated_plan\":[],\"actions\":[],\"done\":true,\"final_answer\":\"Mock demo complete: the harness inspected the workspace, created hello.txt, and verified the file by reading it back.\"}"
+    }
+  ],
+  "completed": true,
+  "final_answer": "Mock demo complete: the harness inspected the workspace, created hello.txt, and verified the file by reading it back.",
+  "started_at": "2026-04-24T21:08:54.7559161+08:00",
+  "updated_at": "2026-04-24T21:08:54.7620677+08:00",
+  "consecutive_failures": 0
+}

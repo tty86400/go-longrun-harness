@@ -1,0 +1,53 @@
+{
+  "session": {
+    "name": "mock-demo",
+    "output_dir": "../runs"
+  },
+  "workspace": "./workspace-mock",
+  "limits": {
+    "max_steps": 6,
+    "max_wall_clock": "5m",
+    "max_actions_per_step": 2,
+    "max_consecutive_failures": 3
+  },
+  "memory": {
+    "keep_recent_events": 10,
+    "summarize_every": 4,
+    "max_prompt_chars": 20000
+  },
+  "review": {
+    "every_n_steps": 0
+  },
+  "prompt": {
+    "language": "zh-CN"
+  },
+  "actor": {
+    "kind": "mock",
+    "name": "mock-actor",
+    "script_file": "./mock/hello_script.json",
+    "timeout": "5s",
+    "max_output_tokens": 1200,
+    "json_mode": true
+  },
+  "tools": {
+    "shell": {
+      "enabled": true,
+      "working_dir": "./workspace-mock",
+      "timeout": "15s",
+      "allow_unsafe": false,
+      "max_output_bytes": 16384
+    },
+    "files": {
+      "enabled": true,
+      "root_dir": "./workspace-mock",
+      "max_read_bytes": 16384,
+      "max_list_entries": 100
+    },
+    "git": {
+      "enabled": false
+    },
+    "benchmark": {
+      "enabled": false
+    }
+  }
+}

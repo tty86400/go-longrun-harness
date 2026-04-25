@@ -1,0 +1,15 @@
+tool: files.list
+reason: Confirm the workspace contents.
+ok: true
+exit_code: 0
+args: {
+  "path": ".",
+  "recursive": false
+}
+metadata: {
+  "max_entries": 100,
+  "path": "D:\\Projects\\xwlv\\codex\\go-longrun-harness\\examples\\workspace-mock",
+  "recursive": false
+}
+output:
+hello.txt

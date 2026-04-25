@@ -1,0 +1,14 @@
+[
+  {
+    "text": "{\"situation_assessment\":\"Need to inspect the workspace before creating files.\",\"updated_plan\":[\"List the workspace\",\"Create hello.txt\",\"Read hello.txt to verify\"],\"actions\":[{\"tool\":\"files.list\",\"args\":{\"path\":\".\",\"recursive\":false},\"reason\":\"Confirm the workspace contents.\"}],\"done\":false,\"final_answer\":\"\"}"
+  },
+  {
+    "text": "{\"situation_assessment\":\"The workspace has been inspected. Next I should create the demo file.\",\"updated_plan\":[\"Create hello.txt\",\"Read hello.txt to verify\"],\"actions\":[{\"tool\":\"files.write\",\"args\":{\"path\":\"hello.txt\",\"content\":\"This file was created by the Go long-run harness mock demo.\\n\"},\"reason\":\"Persist a visible output file.\"}],\"done\":false,\"final_answer\":\"\"}"
+  },
+  {
+    "text": "{\"situation_assessment\":\"The file was created; I should verify its contents.\",\"updated_plan\":[\"Read hello.txt to verify\"],\"actions\":[{\"tool\":\"files.read\",\"args\":{\"path\":\"hello.txt\"},\"reason\":\"Verify the file content was written correctly.\"}],\"done\":false,\"final_answer\":\"\"}"
+  },
+  {
+    "text": "{\"situation_assessment\":\"The verification step completed successfully.\",\"updated_plan\":[],\"actions\":[],\"done\":true,\"final_answer\":\"Mock demo complete: the harness inspected the workspace, created hello.txt, and verified the file by reading it back.\"}"
+  }
+]

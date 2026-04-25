@@ -1,0 +1,14 @@
+tool: files.write
+reason: Persist a visible output file.
+ok: true
+exit_code: 0
+args: {
+  "content": "This file was created by the Go long-run harness mock demo.\n",
+  "path": "hello.txt"
+}
+metadata: {
+  "path": "/mnt/data/go-longrun-harness/examples/workspace-mock/hello.txt",
+  "size": 59
+}
+output:
+wrote 59 bytes to /mnt/data/go-longrun-harness/examples/workspace-mock/hello.txt

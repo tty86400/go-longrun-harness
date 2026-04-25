@@ -1,0 +1,14 @@
+tool: files.list
+reason: Confirm the workspace contents.
+ok: true
+exit_code: 0
+args: {
+  "path": ".",
+  "recursive": false
+}
+metadata: {
+  "max_entries": 100,
+  "path": "/mnt/data/go-longrun-harness/examples/workspace-mock",
+  "recursive": false
+}
+output:

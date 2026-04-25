@@ -1,0 +1,12 @@
+tool: files.read
+reason: Verify the file content was written correctly.
+ok: true
+exit_code: 0
+args: {
+  "path": "hello.txt"
+}
+metadata: {
+  "path": "/mnt/data/go-longrun-harness/examples/workspace-mock/hello.txt"
+}
+output:
+This file was created by the Go long-run harness mock demo.

@@ -1,0 +1,68 @@
+{
+  "session": {
+    "name": "local-openai-compatible-demo",
+    "output_dir": "../runs"
+  },
+  "workspace": "./workspace-local",
+  "limits": {
+    "max_steps": 12,
+    "max_wall_clock": "30m",
+    "max_actions_per_step": 3,
+    "max_consecutive_failures": 4
+  },
+  "memory": {
+    "keep_recent_events": 12,
+    "summarize_every": 4,
+    "max_prompt_chars": 35000
+  },
+  "review": {
+    "every_n_steps": 2
+  },
+  "prompt": {
+    "language": "zh-CN"
+  },
+  "actor": {
+    "kind": "openai_compatible",
+    "name": "local-actor",
+    "base_url": "http://127.0.0.1:8000",
+    "chat_path": "/v1/chat/completions",
+    "model": "your-local-model",
+    "timeout": "90s",
+    "temperature": 0.2,
+    "max_output_tokens": 1800,
+    "json_mode": true
+  },
+  "reviewer": {
+    "kind": "openai_compatible",
+    "name": "local-reviewer",
+    "base_url": "http://127.0.0.1:8000",
+    "chat_path": "/v1/chat/completions",
+    "model": "your-local-model",
+    "timeout": "90s",
+    "temperature": 0.1,
+    "max_output_tokens": 1200,
+    "json_mode": true
+  },
+  "tools": {
+    "shell": {
+      "enabled": true,
+      "working_dir": "./workspace-local",
+      "timeout": "60s",
+      "allow_unsafe": false,
+      "max_output_bytes": 65536
+    },
+    "files": {
+      "enabled": true,
+      "root_dir": "./workspace-local",
+      "max_read_bytes": 32768,
+      "max_list_entries": 200
+    },
+    "git": {
+      "enabled": true,
+      "working_dir": "./workspace-local"
+    },
+    "benchmark": {
+      "enabled": false
+    }
+  }
+}
