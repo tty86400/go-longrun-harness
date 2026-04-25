@@ -1,0 +1,18 @@
+# Binaries
+/harness
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Runtime artifacts
+/runs/
+/examples/runs/
+/examples/workspace*/
+
+# Logs and temp files
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/
